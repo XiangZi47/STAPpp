@@ -52,3 +52,4 @@ public:
 //!	Write material data to Stream
 	virtual void Write(COutputter& output);
 };
+

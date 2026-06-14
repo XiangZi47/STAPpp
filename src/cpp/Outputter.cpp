@@ -276,9 +276,10 @@ void COutputter::OutputElementStress()
 		unsigned int NUME = EleGrp.GetNUME();
 		ElementTypes ElementType = EleGrp.GetElementType();
 
-		switch (ElementType)
+		switch (EleGrp.GetElementType())
 		{
 			case ElementTypes::Bar: // Bar element
+			{
 				*this << "  ELEMENT             FORCE            STRESS" << endl
 					<< "  NUMBER" << endl;
 
@@ -297,10 +298,60 @@ void COutputter::OutputElementStress()
 				*this << endl;
 
 				break;
+			}
 
-			default: // Invalid element type
-				cerr << "*** Error *** Elment type " << ElementType
-					<< " has not been implemented.\n\n";
+			// ---------- 下面是需要为梁单元新增的输出分支 ----------
+			case ElementTypes::Beam:
+			{
+				*this << " E L E M E N T   I N T E R N A L   F O R C E S   ( 3 D   B E A M ) " << endl << endl;
+				*this << "  ELEMENT      N1         Vy1        Vz1        T1         My1        Mz1" << endl;
+
+				// 梁单元有 12 个内力分量
+				double stress[12]; 
+
+				// 循环遍历该组内的所有梁单元
+				for (unsigned int Ele = 0; Ele < EleGrp.GetNUME(); Ele++)
+				{
+					// 调用刚刚写好的内力计算函数
+					EleGrp[Ele].ElementStress(stress, Displacement);
+
+					// 格式化输出节点 1 的 6 个内力 (轴向力, y剪力, z剪力, 扭矩, y弯矩, z弯矩)
+					*this << setw(8) << Ele + 1 
+						<< " " << setw(13) << setprecision(5) << scientific << stress[0]
+						<< " " << setw(11) << stress[1]
+						<< " " << setw(11) << stress[2]
+						<< " " << setw(11) << stress[3]
+						<< " " << setw(11) << stress[4]
+						<< " " << setw(11) << stress[5] << endl;
+				}
+
+			 	*this << "               N2         Vy2        Vz2        T2         My2        Mz2" << endl;
+
+				for (unsigned int Ele = 0; Ele < EleGrp.GetNUME(); Ele++)
+				{
+					// 调用刚刚写好的内力计算函数
+					EleGrp[Ele].ElementStress(stress, Displacement);
+
+					// 格式化输出节点 2 的 6 个内力
+					*this << setw(8) << ""
+						<< " " << setw(13) << stress[6]
+						<< " " << setw(11) << stress[7]
+						<< " " << setw(11) << stress[8]
+						<< " " << setw(11) << stress[9]
+						<< " " << setw(11) << stress[10]
+						<< " " << setw(11) << stress[11] << endl << endl;
+				}
+
+				*this << "---------------------------------------------------------------------------------" << endl;
+				*this << endl;
+				break;
+			}
+			// ----------------------------------------------------
+
+			default:
+				cerr << "*** Error *** Elment type " << EleGrp.GetElementType() 
+					<< " has not been implemented." << endl;
+				exit(3);
 		}
 	}
 }
@@ -454,3 +505,63 @@ void COutputter::PrintDisplacement()
 }
 
 #endif
+
+// --- 导出 Tecplot 后处理格式文件 ---
+void COutputter::OutputTecplot()
+{
+    CDomain* FEMData = CDomain::GetInstance();
+    unsigned int NUMNP = FEMData->GetNUMNP();
+    CNode* NodeList = FEMData->GetNodeList();
+
+    // 在 data 目录下生成 tecplot_out.dat 文件
+    ofstream tecout("../data/tecplot_out.dat");
+    if (!tecout.is_open()) {
+        cerr << "*** Error *** Cannot open tecplot_out.dat for writing!" << endl;
+        return;
+    }
+
+    // 1. 写入 Tecplot 头部信息
+    tecout << "TITLE = \"STAPpp 3D Beam Results\"" << endl;
+    // 定义变量列：X,Y,Z 是原始坐标；U,V,W 是平动位移；rX,rY,rZ 是转角
+    tecout << "VARIABLES = \"X\", \"Y\", \"Z\", \"U\", \"V\", \"W\", \"rX\", \"rY\", \"rZ\"" << endl;
+
+    unsigned int NUMEG = FEMData->GetNUMEG();
+    // 遍历每一个单元组（比如你的 Beam 组）
+    for (unsigned int elegrp = 0; elegrp < NUMEG; elegrp++) {
+        CElementGroup& eg = FEMData->GetEleGrpList()[elegrp];
+        unsigned int NUME = eg.GetNUME();
+
+        // 2. 声明 Zone 信息。Bar 和 Beam 都是两节点线段，类型为 FELINESEG
+        tecout << "ZONE T=\"ElementGroup_" << elegrp + 1 << "\", N=" << NUMNP << ", E=" << NUME 
+               << ", DATAPACKING=POINT, ZONETYPE=FELINESEG" << endl;
+
+        // 3. 写入所有节点的数据 (坐标 + 6个位移)
+        for (unsigned int i = 0; i < NUMNP; i++) {
+            // 打印原始坐标 X Y Z
+            tecout << scientific << setprecision(6) 
+                   << NodeList[i].XYZ[0] << " " 
+                   << NodeList[i].XYZ[1] << " " 
+                   << NodeList[i].XYZ[2] << " ";
+            
+            // 打印 6 个自由度的位移，被约束的自由度(bcode=0)直接输出 0.0
+            for (int d = 0; d < 6; d++) {
+                if (NodeList[i].bcode[d] > 0)
+                    tecout << FEMData->GetDisplacement()[NodeList[i].bcode[d] - 1] << " ";
+                else
+                    tecout << "0.000000e+00 ";
+            }
+            tecout << endl;
+        }
+
+        // 4. 写入单元拓扑 (节点是怎么连成线的)
+        for (unsigned int Ele = 0; Ele < NUME; Ele++) {
+            CElement& ele = eg[Ele];
+            CNode** nodes = ele.GetNodes(); 
+            // Tecplot 里的节点编号默认是从 1 开始的
+            tecout << nodes[0]->NodeNumber << " " << nodes[1]->NodeNumber << endl;
+        }
+    }
+
+    tecout.close();
+    cout << "\n>>> SUCCESS: Tecplot result file written to ../data/tecplot_out.dat <<<" << endl;
+}

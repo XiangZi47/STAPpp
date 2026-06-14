@@ -1,0 +1,130 @@
+TITLE : Convergence Test - Uniform Load - 4 Elements
+        (11:53:15 on June 14, 2026, Sunday)
+
+C O N T R O L   I N F O R M A T I O N
+
+      NUMBER OF NODAL POINTS . . . . . . . . . . (NUMNP)  =     5
+      NUMBER OF ELEMENT GROUPS . . . . . . . . . (NUMEG)  =     1
+      NUMBER OF LOAD CASES . . . . . . . . . . . (NLCASE) =     1
+      SOLUTION MODE  . . . . . . . . . . . . . . (MODEX)  =     1
+         EQ.0, DATA CHECK
+         EQ.1, EXECUTION
+
+ N O D A L   P O I N T   D A T A
+
+    NODE       BOUNDARY                         NODAL POINT
+   NUMBER  CONDITION  CODES                     COORDINATES
+        1    1    1    1    1    1    1       0.00000e+00    0.00000e+00    0.00000e+00
+        2    0    0    0    0    0    0       5.00000e-01    0.00000e+00    0.00000e+00
+        3    0    0    0    0    0    0       1.00000e+00    0.00000e+00    0.00000e+00
+        4    0    0    0    0    0    0       1.50000e+00    0.00000e+00    0.00000e+00
+        5    0    0    0    0    0    0       2.00000e+00    0.00000e+00    0.00000e+00
+
+ EQUATION NUMBERS
+
+   NODE NUMBER   DEGREES OF FREEDOM
+        N           X    Y    Z
+        1           0    0    0    0    0    0
+        2           1    2    3    4    5    6
+        3           7    8    9   10   11   12
+        4          13   14   15   16   17   18
+        5          19   20   21   22   23   24
+
+ L O A D   C A S E   D A T A
+
+     LOAD CASE NUMBER . . . . . . . =     1
+     NUMBER OF CONCENTRATED LOADS . =     4
+
+    NODE       DIRECTION      LOAD
+   NUMBER                   MAGNITUDE
+      2            2        5.00000e+03
+      3            2        5.00000e+03
+      4            2        5.00000e+03
+      5            2        2.50000e+03
+
+ E L E M E N T   G R O U P   D A T A
+
+
+ E L E M E N T   D E F I N I T I O N
+
+ ELEMENT TYPE  . . . . . . . . . . . . .( NPAR(1) ) . . =    2
+     EQ.1, TRUSS ELEMENTS
+     EQ.2, ELEMENTS CURRENTLY
+     EQ.3, NOT AVAILABLE
+
+ NUMBER OF ELEMENTS. . . . . . . . . . .( NPAR(2) ) . . =    4
+
+2 has not been implemented yet.
+	TOTAL SYSTEM DATA
+
+     NUMBER OF EQUATIONS . . . . . . . . . . . . . .(NEQ) = 24
+     NUMBER OF MATRIX ELEMENTS . . . . . . . . . . .(NWK) = 192
+     MAXIMUM HALF BANDWIDTH  . . . . . . . . . . . .(MK ) = 12
+     MEAN HALF BANDWIDTH . . . . . . . . . . . . . .(MM ) = 8
+
+
+ LOAD CASE    1
+
+
+ D I S P L A C E M E N T S
+
+  NODE           X-DISPLACEMENT    Y-DISPLACEMENT    Z-DISPLACEMENT
+    1               0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00       0.00000e+00
+    2               0.00000e+00       5.33854e-04       0.00000e+00       0.00000e+00       0.00000e+00       1.95313e-03
+    3               0.00000e+00       1.79688e-03       0.00000e+00       0.00000e+00       0.00000e+00       2.96875e-03
+    4               0.00000e+00       3.39844e-03       0.00000e+00       0.00000e+00       0.00000e+00       3.35938e-03
+    5               0.00000e+00       5.10417e-03       0.00000e+00       0.00000e+00       0.00000e+00       3.43750e-03
+
+ S T R E S S  C A L C U L A T I O N S  F O R  E L E M E N T  G R O U P    1
+
+ E L E M E N T   I N T E R N A L   F O R C E S   ( 3 D   B E A M ) 
+
+  ELEMENT      N1         Vy1        Vz1        T1         My1        Mz1
+       1   0.00000e+00 -1.75000e+04 0.00000e+00 0.00000e+00 0.00000e+00 -2.00000e+04
+       2   0.00000e+00 -1.25000e+04 0.00000e+00 0.00000e+00 0.00000e+00 -1.12500e+04
+       3   0.00000e+00 -7.50000e+03 0.00000e+00 0.00000e+00 0.00000e+00 -5.00000e+03
+       4   0.00000e+00 -2.50000e+03 0.00000e+00 0.00000e+00 0.00000e+00 -1.25000e+03
+               N2         Vy2        Vz2        T2         My2        Mz2
+           0.00000e+00 1.75000e+04 0.00000e+00 0.00000e+00 0.00000e+00 1.12500e+04
+
+           0.00000e+00 1.25000e+04 0.00000e+00 0.00000e+00 0.00000e+00 5.00000e+03
+
+           0.00000e+00 7.50000e+03 0.00000e+00 0.00000e+00 0.00000e+00 1.25000e+03
+
+           0.00000e+00 2.50000e+03 0.00000e+00 0.00000e+00 0.00000e+00 -1.30967e-10
+
+---------------------------------------------------------------------------------
+
+
+ S O L U T I O N   T I M E   L O G   I N   S E C 
+
+     TIME FOR INPUT PHASE = 2.10000e-02
+     TIME FOR CALCULATION OF STIFFNESS MATRIX = 1.00000e-03
+     TIME FOR FACTORIZATION AND LOAD CASE SOLUTIONS = 5.00000e-03
+
+     T O T A L   S O L U T I O N   T I M E = 2.70000e-02
+
+e+00 0.00000e+00 -5.00000e+03
+       4   0.00000e+00 -2.50000e+03 0.00000e+00 0.00000e+00 0.00000e+00 -1.25000e+03
+               N2         Vy2        Vz2        T2         My2        Mz2
+           0.00000e+00 1.75000e+04 0.00000e+00 0.00000e+00 0.00000e+00 1.12500e+04
+
+           0.00000e+00 1.25000e+04 0.00000e+00 0.00000e+00 0.00000e+00 5.00000e+03
+
+           0.00000e+00 7.50000e+03 0.00000e+00 0.00000e+00 0.00000e+00 1.25000e+03
+
+           0.00000e+00 2.50000e+03 0.00000e+00 0.00000e+00 0.00000e+00 -1.30967e-10
+
+---------------------------------------------------------------------------------
+
+
+>>> SUCCESS: Tecplot result file written to ../data/tecplot_out.dat <<<
+
+ S O L U T I O N   T I M E   L O G   I N   S E C 
+
+     TIME FOR INPUT PHASE = 2.10000e-02
+     TIME FOR CALCULATION OF STIFFNESS MATRIX = 1.00000e-03
+     TIME FOR FACTORIZATION AND LOAD CASE SOLUTIONS = 5.00000e-03
+
+     T O T A L   S O L U T I O N   T I M E = 2.70000e-02
+

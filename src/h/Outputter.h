@@ -68,6 +68,9 @@ public:
 //!	Print total system data
 	void OutputTotalSystemData();
 
+// 导出 Tecplot 格式的后处理数据文件
+    void OutputTecplot();
+
 //! Overload the operator <<
 	template <typename T>
 	COutputter& operator<<(const T& item) 

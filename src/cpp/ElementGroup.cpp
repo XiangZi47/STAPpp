@@ -10,6 +10,8 @@
 
 #include "ElementGroup.h"
 #include "Domain.h"
+#include "Beam.h"
+#include "BeamMaterial.h"
 
 CNode* CElementGroup::NodeList_ = nullptr;
 
@@ -60,11 +62,16 @@ void CElementGroup::CalculateMemberSize()
     switch (ElementType_)
     {
         case ElementTypes::UNDEFINED:
-            std::cerr << "Setting element type to UNDEFINED." << std::endl;
+            std::cerr << "Type " << ElementType_ << "Setting element type to UNDEFINED." << std::endl;
             exit(5);
         case ElementTypes::Bar:
             ElementSize_ = sizeof(CBar);
             MaterialSize_ = sizeof(CBarMaterial);
+            break;
+        case ElementTypes::Beam:
+            ElementSize_ = sizeof(CBeam);
+            MaterialSize_ = sizeof(CBeamMaterial);
+            break;
             break;
         default:
             std::cerr << "Type " << ElementType_ << " not available. See CElementGroup::CalculateMemberSize." << std::endl;
@@ -81,6 +88,9 @@ void CElementGroup::AllocateElements(std::size_t size)
         case ElementTypes::Bar:
             ElementList_ = new CBar[size];
             break;
+        case ElementTypes::Beam:
+            ElementList_ = new CBeam[size];
+            break;
         default:
             std::cerr << "Type " << ElementType_ << " not available. See CElementGroup::AllocateElement." << std::endl;
             exit(5);
@@ -94,6 +104,9 @@ void CElementGroup::AllocateMaterials(std::size_t size)
     {
         case ElementTypes::Bar:
             MaterialList_ = new CBarMaterial[size];
+            break;
+        case ElementTypes::Beam:
+            MaterialList_ = new CBeamMaterial[size];
             break;
         default:
             std::cerr << "Type " << ElementType_ << " not available. See CElementGroup::AllocateMaterial." << std::endl;

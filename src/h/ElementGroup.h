@@ -10,12 +10,15 @@
 
 #pragma once
 
+
 #include <fstream>
 
 #include "Element.h"
 #include "Bar.h"
 #include "Material.h"
+#include "Beam.h"
 #include "Node.h"
+#include "BeamMaterial.h"
 
 using namespace std;
 
@@ -24,10 +27,10 @@ enum ElementTypes
 {
     UNDEFINED = 0,
     Bar,    // Bar element
-    Q4,     // 4Q element
+    Beam,     // Beam element
     T3,     // 3T element
     H8,     // 8H element
-    Beam,   // Beam element
+    Q4,   // 4Q element
     Plate,  // Plate element
     Shell   // Shell elment
 };
